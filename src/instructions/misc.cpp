@@ -35,6 +35,11 @@ void Module::OpEndStreamPrimitive(Id stream) {
     *code << spv::Op::OpEndStreamPrimitive << stream << EndOp{};
 }
 
+void Module::OpSetMeshOutputsEXT(Id vertex_count, Id primitive_count) {
+    code->Reserve(3);
+    *code << spv::Op::OpSetMeshOutputsEXT << vertex_count << primitive_count << EndOp{};
+}
+
 Id Module::OpReadClockKHR(Id result_type, Id scope) {
     code->Reserve(4);
     return *code << OpId{spv::Op::OpReadClockKHR, result_type} << scope << EndOp{};

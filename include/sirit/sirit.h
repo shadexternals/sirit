@@ -477,6 +477,9 @@ public:
     /// Finish the current primitive and start a new one. No vertex is emitted.
     void OpEndStreamPrimitive(Id stream);
 
+    /// Set how many vertices and primitives the mesh shader's workgroup outputs.
+    void OpSetMeshOutputsEXT(Id vertex_count, Id primitive_count);
+
     Id OpReadClockKHR(Id result_type, Id scope);
 
     // Barrier
